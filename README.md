@@ -22,19 +22,21 @@ Roles, Users, Projects, ProjectMembers, Tasks, TaskStatus, Priorities
 
 ## API Endpoints
 
-| Method | Endpoint                                      | Description                    |
-| ------ | --------------------------------------------- | ------------------------------ |
-| GET    | /api/Projects                                 | Get all projects               |
-| GET    | /api/Projects/{id}                            | Get project by id              |
-| POST   | /api/Projects                                 | Create project                 |
-| PUT    | /api/Projects/{id}                            | Update project                 |
-| DELETE | /api/Projects/{id}                            | Delete project (and its tasks) |
-| GET    | /api/Tasks?projectId=&statusId=&assignedToId= | Get tasks (with filters)       |
-| GET    | /api/Tasks/{id}                               | Get task by id                 |
-| POST   | /api/Tasks                                    | Create task                    |
-| PUT    | /api/Tasks/{id}                               | Update task                    |
-| PATCH  | /api/Tasks/{id}/status/{statusId}             | Change task status             |
-| DELETE | /api/Tasks/{id}                               | Delete task                    |
+| Method | Endpoint                                      | Description                                       |
+| ------ | --------------------------------------------- | ------------------------------------------------- |
+| GET    | /api/Projects                                 | Get all projects                                  |
+| GET    | /api/Projects/{id}                            | Get project by id                                 |
+| POST   | /api/Projects                                 | Create project                                    |
+| PUT    | /api/Projects/{id}                            | Update project                                    |
+| DELETE | /api/Projects/{id}                            | Delete project (and its tasks)                    |
+| GET    | /api/Tasks?projectId=&statusId=&assignedToId= | Get tasks (with filters)                          |
+| GET    | /api/Tasks/{id}                               | Get task by id                                    |
+| POST   | /api/Tasks                                    | Create task                                       |
+| PUT    | /api/Tasks/{id}                               | Update task                                       |
+| PATCH  | /api/Tasks/{id}/status/{statusId}             | Change task status                                |
+| DELETE | /api/Tasks/{id}                               | Delete task                                       |
+| POST   | /api/Auth/register                            | Register a new user (password hashed with BCrypt) |
+| POST   | /api/Auth/login                               | Login and get JWT token                           |
 
 ## How to Run
 
