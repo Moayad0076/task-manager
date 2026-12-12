@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using TaskManager.API.Dtos;
 using TaskManager.API.Models;
 
 namespace TaskManager.API.Controllers
 {
+    [Authorize]
     [ApiController]
     [Route("api/[controller]")]
     public class ProjectsController : ControllerBase
@@ -16,7 +18,6 @@ namespace TaskManager.API.Controllers
             _db = db;
         }
 
-        // GET: api/Projects  ← كل المشاريع
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
@@ -37,7 +38,6 @@ namespace TaskManager.API.Controllers
             return Ok(projects);
         }
 
-        // GET: api/Projects/5  ← مشروع واحد
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -61,7 +61,6 @@ namespace TaskManager.API.Controllers
             return Ok(project);
         }
 
-        // POST: api/Projects  ← إضافة مشروع
         [HttpPost]
         public async Task<IActionResult> Create(ProjectDto dto)
         {
@@ -85,7 +84,6 @@ namespace TaskManager.API.Controllers
                 new { project.ProjectId, project.Name });
         }
 
-        // PUT: api/Projects/5  ← تعديل مشروع
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, ProjectDto dto)
         {
@@ -105,8 +103,7 @@ namespace TaskManager.API.Controllers
             await _db.SaveChangesAsync();
             return NoContent();
         }
-
-        // DELETE: api/Projects/5  ← حذف مشروع (ومهامه بتنحذف معه بالـ CASCADE)
+        [Authorize(Roles = "Admin,Project Manager")]
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
