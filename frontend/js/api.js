@@ -1,7 +1,7 @@
 // ===== إعدادات عامة وأدوات مشتركة بين كل الصفحات =====
 
 // عنوان الـ API (نفس المنفذ اللي ظهر بنافذة التشغيل)
-const API_URL = "https://localhost:5081/api";
+const API_URL = "https://localhost:7191/api";
 
 // القيم الثابتة (نفس الـ Seed Data بقاعدة البيانات)
 const STATUSES = [

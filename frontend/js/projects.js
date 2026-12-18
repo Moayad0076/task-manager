@@ -9,7 +9,13 @@ const F = {
   desc: ["description"],
   start: ["startDate"],
   end: ["endDate"],
+  status: ["status"],
+  manager: ["manager"],
 };
+// قيمة الحالة الافتراضية للمشروع الجديد (ProjectDto.Status بالباك). عدّليها إذا القيم عندكم غير هيك.
+const DEFAULT_PROJECT_STATUS = "Active";
+// بس المدير والـ Admin بيقدروا يحذفوا مشروع (حسب الباك)
+const canDelete = ["Admin", "Project Manager"].includes((getUser() || {}).role);
 const TF = { project: ["projectId"], status: ["statusId"] }; // حقول المهام اللي بنحتاجها للإحصائيات
 
 const get = (obj, keys) => {
@@ -95,13 +101,14 @@ function render() {
         <div class="pbody">
           <h3><a href="tasks.html?projectId=${esc(id)}">${esc(name)}</a></h3>
           <p class="desc">${esc(get(p, F.desc)) || "بدون وصف"}</p>
+          <div class="dates"><span class="pill neutral">${esc(get(p, F.status)) || "-"}</span> &nbsp; المدير: ${esc(get(p, F.manager)) || "-"}</div>
           <div class="dates">${s || e ? `${esc(s || "—")}  ←  ${esc(e || "—")}` : "بدون تواريخ"}</div>
           <div class="progress"><span data-w="${pct}"></span></div>
           <div class="pfoot">
             <small>${done} من ${mine.length} مهام (${pct}%)</small>
             <div class="actions">
               <button type="button" class="ghost small" data-edit="${esc(id)}">تعديل</button>
-              <button type="button" class="danger small" data-del="${esc(id)}">حذف</button>
+              ${canDelete ? `<button type="button" class="danger small" data-del="${esc(id)}">حذف</button>` : ""}
             </div>
           </div>
         </div>
@@ -164,9 +171,15 @@ form.addEventListener("submit", async (e) => {
     description: document.getElementById("pDesc").value.trim(),
     startDate: document.getElementById("pStart").value || null,
     endDate: document.getElementById("pEnd").value || null,
+    status: DEFAULT_PROJECT_STATUS,
+    managerId: (getUser() || {}).userId, // المدير = المستخدم الحالي
   };
   try {
     if (editingId) {
+      // الباك بيحتاج ManagerId والحالة، فبنجيب القيم الحالية للمشروع ونحافظ عليها
+      const current = await api("/Projects/" + editingId);
+      payload.managerId = current.managerId;
+      payload.status = current.status || DEFAULT_PROJECT_STATUS;
       await api("/Projects/" + editingId, "PUT", payload);
       showMessage("تم تعديل المشروع", true);
     } else {

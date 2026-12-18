@@ -11,6 +11,8 @@ const T = {
   status: ["statusId"],
   priority: ["priorityId"],
   due: ["dueDate"],
+  assigned: ["assignedToId"],
+  projectName: ["project"],
 };
 const PROJECT_NAME = ["projectName", "name", "title"];
 const PROJECT_ID = ["projectId", "id"];
@@ -32,6 +34,7 @@ const tProject = document.getElementById("tProject");
 let projects = []; // [{id, name}]
 let tasks = [];
 let editingId = null;
+let editingAssigned = null; // المستخدم المكلّف بالمهمة (بنحافظ عليه عند التعديل)
 
 // لو جاي من صفحة المشاريع: tasks.html?projectId=3
 const urlProjectId = new URLSearchParams(location.search).get("projectId");
@@ -108,7 +111,7 @@ function render() {
       ).join("")}</select>`;
       return `<tr style="animation-delay:${Math.min(i, 12) * 45}ms">
         <td><div class="ttl">${esc(get(t, T.title))}</div><div class="sub">${esc(get(t, T.desc))}</div></td>
-        <td>${esc(projectName(get(t, T.project)))}</td>
+        <td>${esc(get(t, T.projectName) || projectName(get(t, T.project)))}</td>
         <td>${statusSelect}</td>
         <td><span class="pill pri-${pr}">${esc(priorityName(pr))}</span></td>
         <td class="${late ? "late" : ""}">${esc(due) || "—"}${late ? " (متأخرة)" : ""}</td>
@@ -131,6 +134,7 @@ function openForm(t) {
   fillSelect(document.getElementById("tPriority"), PRIORITIES, 2);
   if (t) {
     editingId = String(get(t, T.id));
+    editingAssigned = get(t, T.assigned) || null;
     document.getElementById("tTitle").value = get(t, T.title);
     document.getElementById("tDesc").value = get(t, T.desc);
     tProject.value = get(t, T.project);
@@ -140,6 +144,7 @@ function openForm(t) {
     formTitle.textContent = "تعديل المهمة";
   } else {
     editingId = null;
+    editingAssigned = null;
     formTitle.textContent = "مهمة جديدة";
   }
   dialog.showModal();
@@ -156,6 +161,7 @@ function buildPayload() {
     statusId: Number(document.getElementById("tStatus").value),
     priorityId: Number(document.getElementById("tPriority").value),
     dueDate: document.getElementById("tDue").value || null,
+    assignedToId: editingAssigned,
   };
 }
 
@@ -188,14 +194,8 @@ body.addEventListener("change", async (e) => {
   const t = tasks.find((x) => String(get(x, T.id)) === id);
   if (!t) return;
   try {
-    await api("/Tasks/" + id, "PUT", {
-      title: get(t, T.title),
-      description: get(t, T.desc),
-      projectId: Number(get(t, T.project)),
-      statusId: Number(e.target.value),
-      priorityId: Number(get(t, T.priority)),
-      dueDate: get(t, T.due) || null,
-    });
+    // الباك فيه endpoint مخصص لتغيير الحالة بس
+    await api("/Tasks/" + id + "/status/" + e.target.value, "PATCH");
     showMessage("تم تحديث الحالة", true);
     loadTasks();
   } catch (err) {
