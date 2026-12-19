@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager - المهام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <p id="msg" class="msg"></p>
+
+  <nav class="nav">
+    <div class="brand"><span>Task Manager</span></div>
+    <a class="navlink" href="projects.html">المشاريع</a>
+    <a class="navlink active" href="tasks.html">المهام</a>
+    <span id="who"></span>
+    <button id="logoutBtn" type="button" class="ghost small">خروج</button>
+  </nav>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>المهام</h1>
+        <p>تابع مهامك، غيّر حالتها بضغطة، وفلتر حسب المشروع</p>
+      </div>
+      <button id="newBtn" type="button">+ مهمة جديدة</button>
+    </div>
+
+    <div class="filters">
+      <select id="fProject"></select>
+      <select id="fStatus"></select>
+    </div>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>العنوان</th>
+            <th>المشروع</th>
+            <th>الحالة</th>
+            <th>الأولوية</th>
+            <th>التسليم</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="tasksBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- نافذة إضافة / تعديل مهمة -->
+  <dialog id="taskDialog">
+    <form id="taskForm" class="dialog-in">
+      <h2 id="formTitle">مهمة جديدة</h2>
+      <div class="grid">
+        <div>
+          <label for="tTitle">عنوان المهمة</label>
+          <input id="tTitle" type="text" required />
+        </div>
+        <div>
+          <label for="tProject">المشروع</label>
+          <select id="tProject" required></select>
+        </div>
+        <div class="full">
+          <label for="tDesc">الوصف</label>
+          <textarea id="tDesc" rows="2"></textarea>
+        </div>
+        <div>
+          <label for="tStatus">الحالة</label>
+          <select id="tStatus"></select>
+        </div>
+        <div>
+          <label for="tPriority">الأولوية</label>
+          <select id="tPriority"></select>
+        </div>
+        <div class="full">
+          <label for="tDue">تاريخ التسليم</label>
+          <input id="tDue" type="date" />
+        </div>
+      </div>
+      <div class="form-actions">
+        <button type="submit">حفظ</button>
+        <button type="button" id="cancelBtn" class="ghost">إلغاء</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/api.js"></script>
+  <script src="js/tasks.js"></script>
+</body>
+</html>

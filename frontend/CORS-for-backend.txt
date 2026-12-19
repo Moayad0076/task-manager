@@ -1,0 +1,19 @@
+لمؤيد: تفعيل CORS بملف Program.cs بمشروع TaskManager.API
+
+1) قبل السطر var app = builder.Build(); أضف:
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("Frontend", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyHeader()
+              .AllowAnyMethod());
+});
+
+2) بعد var app = builder.Build(); وقبل app.UseAuthentication(); أضف:
+
+app.UseCors("Frontend");
+
+(لازم UseCors يجي قبل UseAuthentication و UseAuthorization)
+
+ثم أعد تشغيل الـ API.

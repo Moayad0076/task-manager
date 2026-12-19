@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager - تسجيل الدخول</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <p id="msg" class="msg"></p>
+
+  <main class="auth-wrap">
+    <!-- الجانب الفخم: عنوان + رسمة متحركة -->
+    <section class="hero">
+      <div class="blob b1"></div>
+      <div class="blob b2"></div>
+
+      <div class="brand"> Task Manager</div>
+
+      <div>
+        <h1>نظّم مشاريعك <em>بأناقة</em><br />وأنجز مهامك بهدوء</h1>
+        <p class="lead">مساحة واحدة لإدارة المشاريع والمهام ومتابعة التقدّم، بتصميم مريح وتجربة سلسة لفريقك.</p>
+        <div class="features">
+          <span class="chip">مشاريع</span>
+          <span class="chip">مهام وأولويات</span>
+          <span class="chip">متابعة التقدّم</span>
+        </div>
+      </div>
+
+      <!-- رسمة SVG متحركة -->
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 520 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="430" cy="60" r="46" fill="#d6b48a" opacity=".18" />
+          <circle cx="70" cy="200" r="34" fill="#d9a99a" opacity=".2" />
+          <g class="float-a">
+            <rect x="40" y="40" width="230" height="86" rx="20" fill="#f6efe7" />
+            <circle cx="78" cy="83" r="16" fill="#b9835f" />
+            <path class="check-draw" d="M70 83l6 6 12-13" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+            <rect x="106" y="70" width="120" height="10" rx="5" fill="#3a2b24" opacity=".85" />
+            <rect x="106" y="90" width="82" height="8" rx="4" fill="#8a7467" opacity=".5" />
+          </g>
+          <g class="float-b">
+            <rect x="170" y="112" width="250" height="90" rx="20" fill="#e8d3bc" />
+            <rect x="196" y="136" width="130" height="10" rx="5" fill="#3a2b24" opacity=".8" />
+            <rect x="196" y="158" width="190" height="9" rx="4.5" fill="#fff" opacity=".7" />
+            <rect x="196" y="158" width="128" height="9" rx="4.5" fill="#b9835f" />
+          </g>
+          <g class="float-c">
+            <rect x="300" y="30" width="170" height="64" rx="18" fill="#d6b48a" />
+            <circle cx="334" cy="62" r="14" fill="#2f221c" opacity=".85" />
+            <path d="M328 62h12M334 56v12" stroke="#d6b48a" stroke-width="3" stroke-linecap="round" />
+            <rect x="360" y="52" width="80" height="9" rx="4.5" fill="#2f221c" opacity=".75" />
+            <rect x="360" y="68" width="52" height="8" rx="4" fill="#2f221c" opacity=".35" />
+          </g>
+        </svg>
+      </div>
+
+      <small style="color:#a99383;position:relative;z-index:2">© Task Manager — مشروع تدريب جامعي</small>
+    </section>
+
+    <!-- نماذج الدخول والتسجيل -->
+    <section class="auth-side">
+      <div class="card auth">
+        <h2>أهلاً بك 👋</h2>
+        <p class="sub">سجّل دخولك أو أنشئ حساباً جديداً للبدء</p>
+
+        <div class="tabs">
+          <button id="tabLogin" class="active" type="button">تسجيل دخول</button>
+          <button id="tabRegister" type="button">حساب جديد</button>
+        </div>
+
+        <!-- نموذج تسجيل الدخول -->
+        <form id="loginForm">
+          <label for="loginEmail">الإيميل</label>
+          <input id="loginEmail" type="email" placeholder="name@example.com" required />
+          <label for="loginPassword">كلمة السر</label>
+          <input id="loginPassword" type="password" placeholder="••••••••" required />
+          <button type="submit">دخول</button>
+        </form>
+
+        <!-- نموذج إنشاء حساب -->
+        <form id="registerForm" hidden>
+          <label for="regName">الاسم الكامل</label>
+          <input id="regName" type="text" minlength="3" required />
+          <label for="regEmail">الإيميل</label>
+          <input id="regEmail" type="email" required />
+          <label for="regPassword">كلمة السر (6 أحرف على الأقل)</label>
+          <input id="regPassword" type="password" minlength="6" required />
+          <label for="regRole">الدور</label>
+          <select id="regRole">
+            <option value="3">Member</option>
+            <option value="2">Project Manager</option>
+          </select>
+          <button type="submit">إنشاء حساب</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/login.js"></script>
+</body>
+</html>
