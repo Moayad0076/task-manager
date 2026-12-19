@@ -17,9 +17,6 @@ namespace TaskManager.API.Controllers
         {
             _db = db;
         }
-
-        // GET: api/Tasks  ← كل المهام (مع فلترة اختيارية)
-        // مثال: api/Tasks?projectId=1&statusId=2
         [HttpGet]
         public async Task<IActionResult> GetAll(int? projectId, int? statusId, int? assignedToId)
         {
@@ -50,7 +47,6 @@ namespace TaskManager.API.Controllers
             return Ok(tasks);
         }
 
-        // GET: api/Tasks/5  ← مهمة وحدة
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
@@ -77,7 +73,6 @@ namespace TaskManager.API.Controllers
             return Ok(task);
         }
 
-        // POST: api/Tasks  ← إضافة مهمة
         [HttpPost]
         public async Task<IActionResult> Create(TaskDto dto)
         {
@@ -102,7 +97,6 @@ namespace TaskManager.API.Controllers
                 new { task.TaskId, task.Title });
         }
 
-        // PUT: api/Tasks/5  ← تعديل مهمة
         [HttpPut("{id}")]
         public async Task<IActionResult> Update(int id, TaskDto dto)
         {
@@ -124,7 +118,6 @@ namespace TaskManager.API.Controllers
             return NoContent();
         }
 
-        // PATCH: api/Tasks/5/status/3  ← تغيير حالة المهمة بس (مثلاً لـ Done)
         [HttpPatch("{id}/status/{statusId}")]
         public async Task<IActionResult> ChangeStatus(int id, int statusId)
         {
@@ -139,7 +132,6 @@ namespace TaskManager.API.Controllers
             return NoContent();
         }
 
-        // DELETE: api/Tasks/5  ← حذف مهمة
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(int id)
         {
@@ -151,7 +143,6 @@ namespace TaskManager.API.Controllers
             return NoContent();
         }
 
-        // دالة مساعدة: بتتأكد إنه المشروع والمستخدم والحالة والأولوية موجودين
         private async Task<string?> ValidateAsync(TaskDto dto)
         {
             if (!await _db.Projects.AnyAsync(p => p.ProjectId == dto.ProjectId))
