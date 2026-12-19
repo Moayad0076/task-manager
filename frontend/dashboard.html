@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager - لوحة المؤشرات</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <p id="msg" class="msg"></p>
+
+  <nav class="nav">
+    <div class="brand"><span>Task Manager</span></div>
+    <a class="navlink active" href="dashboard.html">لوحة المؤشرات</a>
+    <a class="navlink" href="projects.html">المشاريع</a>
+    <a class="navlink" href="tasks.html">المهام</a>
+    <span id="who"></span>
+    <button id="logoutBtn" type="button" class="ghost small">خروج</button>
+  </nav>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>لوحة المؤشرات</h1>
+        <p>نظرة سريعة على المشاريع والمهام وتقدّم العمل</p>
+      </div>
+    </div>
+
+    <!-- أرقام رئيسية -->
+    <section class="stats">
+      <div class="stat"><div class="num" data-count="projects">0</div><div class="lbl">مشاريع</div></div>
+      <div class="stat"><div class="num" data-count="tasks">0</div><div class="lbl">إجمالي المهام</div></div>
+      <div class="stat"><div class="num" data-count="donePct">0</div><div class="lbl">نسبة الإنجاز %</div></div>
+      <div class="stat"><div class="num" data-count="late">0</div><div class="lbl">مهام متأخرة</div></div>
+    </section>
+
+    <section class="dash-grid">
+      <div class="panel">
+        <h3>المهام حسب الحالة</h3>
+        <div class="donut-wrap">
+          <div class="donut-box">
+            <svg class="donut" id="donut" viewBox="0 0 36 36">
+              <circle class="track" cx="18" cy="18" r="15.9155" />
+            </svg>
+            <div class="donut-center"><div><b id="donutTotal">0</b><small>مهمة</small></div></div>
+          </div>
+          <div class="legend" id="statusLegend"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>المهام حسب الأولوية</h3>
+        <div id="priorityBars"></div>
+      </div>
+
+      <div class="panel wide">
+        <h3>تقدّم المشاريع</h3>
+        <div id="projectBars"></div>
+      </div>
+
+      <div class="panel wide">
+        <h3>أقرب المهام تسليماً (غير المنجزة)</h3>
+        <div class="dlist" id="upcoming"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/dashboard.js"></script>
+</body>
+</html>
