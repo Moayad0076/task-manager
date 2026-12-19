@@ -14,6 +14,7 @@
 
   <nav class="nav">
     <div class="brand"><span>Task Manager</span></div>
+    <a class="navlink" href="dashboard.html">لوحة المؤشرات</a>
     <a class="navlink active" href="projects.html">المشاريع</a>
     <a class="navlink" href="tasks.html">المهام</a>
     <span id="who"></span>
@@ -36,6 +37,10 @@
       <div class="stat"><div class="num" data-count="progress">0</div><div class="lbl">قيد التنفيذ</div></div>
       <div class="stat"><div class="num" data-count="done">0</div><div class="lbl">مهام منجزة</div></div>
     </section>
+
+    <div class="filters">
+      <input id="pSearch" type="search" placeholder="ابحث عن مشروع بالاسم أو الوصف..." />
+    </div>
 
     <!-- كروت المشاريع -->
     <section id="projectsGrid" class="projects"></section>

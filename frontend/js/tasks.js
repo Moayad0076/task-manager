@@ -29,6 +29,8 @@ const form = document.getElementById("taskForm");
 const formTitle = document.getElementById("formTitle");
 const fProject = document.getElementById("fProject");
 const fStatus = document.getElementById("fStatus");
+const fPriority = document.getElementById("fPriority");
+const fSearch = document.getElementById("fSearch");
 const tProject = document.getElementById("tProject");
 
 let projects = []; // [{id, name}]
@@ -57,8 +59,13 @@ function setupSelects() {
   fStatus.innerHTML =
     `<option value="">كل الحالات</option>` +
     STATUSES.map((s) => `<option value="${s.id}">${esc(s.name)}</option>`).join("");
+  fPriority.innerHTML =
+    `<option value="">كل الأولويات</option>` +
+    PRIORITIES.map((p) => `<option value="${p.id}">${esc(p.name)}</option>`).join("");
 }
 fProject.addEventListener("change", render);
+fPriority.addEventListener("change", render);
+fSearch.addEventListener("input", render);
 fStatus.addEventListener("change", render);
 
 // ----- تحميل البيانات -----
@@ -86,10 +93,17 @@ async function loadTasks() {
 function render() {
   const pf = fProject.value;
   const sf = fStatus.value;
+  const prf = fPriority.value;
+  const q = fSearch.value.trim().toLowerCase();
   const shown = tasks.filter(
     (t) =>
       (!pf || String(get(t, T.project)) === pf) &&
-      (!sf || String(get(t, T.status)) === sf)
+      (!sf || String(get(t, T.status)) === sf) &&
+      (!prf || String(get(t, T.priority)) === prf) &&
+      (!q ||
+        (String(get(t, T.title)) + " " + String(get(t, T.desc)) + " " + projectName(get(t, T.project)))
+          .toLowerCase()
+          .includes(q))
   );
 
   if (!shown.length) {

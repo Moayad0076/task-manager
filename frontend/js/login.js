@@ -1,7 +1,7 @@
 // ===== صفحة تسجيل الدخول / إنشاء حساب =====
 
 // إذا مسجل دخول أصلاً، روح مباشرة للمشاريع
-if (getToken()) location.href = "projects.html";
+if (getToken()) location.href = "dashboard.html";
 
 const tabLogin = document.getElementById("tabLogin");
 const tabRegister = document.getElementById("tabRegister");
@@ -28,7 +28,7 @@ loginForm.addEventListener("submit", async (e) => {
       password: document.getElementById("loginPassword").value,
     });
     saveLogin(data);
-    location.href = "projects.html";
+    location.href = "dashboard.html";
   } catch (err) {
     showMessage(err.message);
   }

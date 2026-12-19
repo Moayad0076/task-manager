@@ -80,19 +80,27 @@ function renderStats() {
 function render() {
   renderStats();
 
-  if (!projects.length) {
-    grid.innerHTML = `<div class="empty"><span class="big">🗂️</span>ما في مشاريع بعد، ابدأ بإضافة أول مشروع</div>`;
+  // البحث بالاسم أو الوصف
+  const q = document.getElementById("pSearch").value.trim().toLowerCase();
+  const list = projects.filter(
+    (p) => !q || (String(get(p, F.name)) + " " + String(get(p, F.desc))).toLowerCase().includes(q)
+  );
+
+  if (!list.length) {
+    grid.innerHTML = projects.length
+      ? `<div class="empty"><span class="big">🔍</span>ما في مشاريع مطابقة للبحث</div>`
+      : `<div class="empty"><span class="big">🗂️</span>ما في مشاريع بعد، ابدأ بإضافة أول مشروع</div>`;
     return;
   }
 
-  grid.innerHTML = projects
+  grid.innerHTML = list
     .map((p, i) => {
       const id = get(p, F.id);
       const name = get(p, F.name);
       const mine = tasks.filter((t) => String(get(t, TF.project)) === String(id));
       const done = mine.filter((t) => Number(get(t, TF.status)) === 3).length;
       const pct = mine.length ? Math.round((done / mine.length) * 100) : 0;
-      const [c1, c2] = COVERS[i % COVERS.length];
+      const [c1, c2] = COVERS[projects.indexOf(p) % COVERS.length];
       const s = dateOnly(get(p, F.start));
       const e = dateOnly(get(p, F.end));
       return `
@@ -138,6 +146,7 @@ function openForm(p) {
   }
   dialog.showModal();
 }
+document.getElementById("pSearch").addEventListener("input", render);
 document.getElementById("newBtn").addEventListener("click", () => openForm(null));
 document.getElementById("cancelBtn").addEventListener("click", () => dialog.close());
 
