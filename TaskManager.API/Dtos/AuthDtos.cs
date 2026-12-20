@@ -2,7 +2,6 @@
 
 namespace TaskManager.API.Dtos
 {
-    // بيانات إنشاء حساب جديد
     public class RegisterDto
     {
         [Required(ErrorMessage = "الاسم مطلوب")]
@@ -18,10 +17,9 @@ namespace TaskManager.API.Dtos
         public string Password { get; set; } = "";
 
         [Range(1, int.MaxValue)]
-        public int RoleId { get; set; } = 3;   // 3 = Member
+        public int RoleId { get; set; } = 3;   
     }
 
-    // بيانات تسجيل الدخول
     public class LoginDto
     {
         [Required(ErrorMessage = "الإيميل مطلوب")]

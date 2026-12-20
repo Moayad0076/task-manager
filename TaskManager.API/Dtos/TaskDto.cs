@@ -16,10 +16,10 @@ namespace TaskManager.API.Dtos
         public int? AssignedToId { get; set; }
 
         [Range(1, int.MaxValue)]
-        public int StatusId { get; set; } = 1;     // 1 = To Do
+        public int StatusId { get; set; } = 1;     
 
         [Range(1, int.MaxValue)]
-        public int PriorityId { get; set; } = 2;   // 2 = Medium
+        public int PriorityId { get; set; } = 2;   
 
         public DateOnly? DueDate { get; set; }
     }
