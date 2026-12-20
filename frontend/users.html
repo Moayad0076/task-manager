@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Task Manager - المستخدمون</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <p id="msg" class="msg"></p>
+
+  <nav class="nav">
+    <div class="brand"><span>Task Manager</span></div>
+    <a class="navlink" href="dashboard.html">لوحة المؤشرات</a>
+    <a class="navlink" href="projects.html">المشاريع</a>
+    <a class="navlink" href="tasks.html">المهام</a>
+    <a class="navlink active" href="users.html">المستخدمون</a>
+    <span id="who"></span>
+    <button id="logoutBtn" type="button" class="ghost small">خروج</button>
+  </nav>
+
+  <main class="container">
+    <div class="page-head">
+      <div>
+        <h1>المستخدمون</h1>
+        <p>أعضاء الفريق وأدوارهم، وعدد المهام المكلّفين بها</p>
+      </div>
+    </div>
+
+    <div class="filters">
+      <input id="uSearch" type="search" placeholder="ابحث بالاسم أو الإيميل..." />
+      <select id="uRole"></select>
+    </div>
+
+    <div class="card table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>المستخدم</th>
+            <th>الإيميل</th>
+            <th>الدور</th>
+            <th>المهام المكلّف بها</th>
+            <th>المنجزة</th>
+          </tr>
+        </thead>
+        <tbody id="usersBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/users.js"></script>
+</body>
+</html>

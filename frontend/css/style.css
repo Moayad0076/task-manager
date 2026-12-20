@@ -377,3 +377,15 @@ dialog::backdrop { background: rgba(47, 34, 28, 0.5); backdrop-filter: blur(5px)
 .dlist .item small { color: var(--muted); }
 .dlist .item.late small { color: var(--danger); font-weight: 700; }
 @media (max-width: 860px) { .dash-grid { grid-template-columns: 1fr; } }
+
+/* ---------- المستخدمون ---------- */
+.user-cell { display: flex; align-items: center; gap: 12px; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 800; color: #fff; flex-shrink: 0; }
+.avatar.a0 { background: linear-gradient(135deg, #d6b48a, #b9835f); }
+.avatar.a1 { background: linear-gradient(135deg, #e0b0a0, #b07a68); }
+.avatar.a2 { background: linear-gradient(135deg, #a9b8a3, #75896f); }
+.avatar.a3 { background: linear-gradient(135deg, #cdb9a5, #8a7467); }
+.avatar.a4 { background: linear-gradient(135deg, #e3c98f, #c4975a); }
+.pill.role-Admin { background: #3a2b24; color: #f6efe7; }
+.pill.role-ProjectManager { background: #f4e5c8; color: #8a6a2a; }
+.pill.role-Member { background: #ece1d4; color: #6b5547; }

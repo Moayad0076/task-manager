@@ -12,6 +12,7 @@ const T = {
   priority: ["priorityId"],
   due: ["dueDate"],
   assigned: ["assignedToId"],
+  assignedName: ["assignedTo"],
   projectName: ["project"],
 };
 const PROJECT_NAME = ["projectName", "name", "title"];
@@ -34,6 +35,7 @@ const fSearch = document.getElementById("fSearch");
 const tProject = document.getElementById("tProject");
 
 let projects = []; // [{id, name}]
+let users = []; // [{userId, fullName, ...}]
 let tasks = [];
 let editingId = null;
 let editingAssigned = null; // المستخدم المكلّف بالمهمة (بنحافظ عليه عند التعديل)
@@ -44,11 +46,22 @@ const urlProjectId = new URLSearchParams(location.search).get("projectId");
 const projectName = (id) => (projects.find((p) => String(p.id) === String(id)) || {}).name || "-";
 const priorityName = (id) => (PRIORITIES.find((p) => p.id === Number(id)) || {}).name || "-";
 
+// قائمة المكلّفين: أول خيار "غير مكلّفة"
+function fillAssigned(selectedId) {
+  const sel = document.getElementById("tAssigned");
+  sel.innerHTML =
+    `<option value="">غير مكلّفة</option>` +
+    users
+      .map((u) => `<option value="${esc(u.userId)}" ${String(u.userId) === String(selectedId) ? "selected" : ""}>${esc(u.fullName)}</option>`)
+      .join("");
+}
+
 // ----- تجهيز القوائم -----
 function setupSelects() {
   fillSelect(document.getElementById("tStatus"), STATUSES, 1);
   fillSelect(document.getElementById("tPriority"), PRIORITIES, 2);
   fillSelect(tProject, projects, urlProjectId ? Number(urlProjectId) : undefined);
+  fillAssigned("");
 
   // فلاتر: أول خيار "الكل"
   fProject.innerHTML =
@@ -73,6 +86,11 @@ async function init() {
   try {
     const list = (await api("/Projects")) || [];
     projects = list.map((p) => ({ id: get(p, PROJECT_ID), name: get(p, PROJECT_NAME) }));
+    try {
+      users = (await api("/Users")) || [];
+    } catch {
+      users = []; // لو فشل جلب المستخدمين، بنكمل بدونهم
+    }
     setupSelects();
     await loadTasks();
   } catch (err) {
@@ -101,13 +119,13 @@ function render() {
       (!sf || String(get(t, T.status)) === sf) &&
       (!prf || String(get(t, T.priority)) === prf) &&
       (!q ||
-        (String(get(t, T.title)) + " " + String(get(t, T.desc)) + " " + projectName(get(t, T.project)))
+        (String(get(t, T.title)) + " " + String(get(t, T.desc)) + " " + projectName(get(t, T.project)) + " " + String(get(t, T.assignedName)))
           .toLowerCase()
           .includes(q))
   );
 
   if (!shown.length) {
-    body.innerHTML = `<tr><td colspan="6" class="empty"><span class="big">✨</span>ما في مهام هون</td></tr>`;
+    body.innerHTML = `<tr><td colspan="7" class="empty"><span class="big">✨</span>ما في مهام هون</td></tr>`;
     return;
   }
 
@@ -126,6 +144,7 @@ function render() {
       return `<tr style="animation-delay:${Math.min(i, 12) * 45}ms">
         <td><div class="ttl">${esc(get(t, T.title))}</div><div class="sub">${esc(get(t, T.desc))}</div></td>
         <td>${esc(get(t, T.projectName) || projectName(get(t, T.project)))}</td>
+        <td>${esc(get(t, T.assignedName)) || "—"}</td>
         <td>${statusSelect}</td>
         <td><span class="pill pri-${pr}">${esc(priorityName(pr))}</span></td>
         <td class="${late ? "late" : ""}">${esc(due) || "—"}${late ? " (متأخرة)" : ""}</td>
@@ -146,6 +165,7 @@ function openForm(t) {
   fillSelect(tProject, projects, urlProjectId ? Number(urlProjectId) : undefined);
   fillSelect(document.getElementById("tStatus"), STATUSES, 1);
   fillSelect(document.getElementById("tPriority"), PRIORITIES, 2);
+  fillAssigned(t ? get(t, T.assigned) : "");
   if (t) {
     editingId = String(get(t, T.id));
     editingAssigned = get(t, T.assigned) || null;
@@ -175,7 +195,7 @@ function buildPayload() {
     statusId: Number(document.getElementById("tStatus").value),
     priorityId: Number(document.getElementById("tPriority").value),
     dueDate: document.getElementById("tDue").value || null,
-    assignedToId: editingAssigned,
+    assignedToId: document.getElementById("tAssigned").value ? Number(document.getElementById("tAssigned").value) : null,
   };
 }
 

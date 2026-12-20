@@ -17,6 +17,7 @@
     <a class="navlink" href="dashboard.html">لوحة المؤشرات</a>
     <a class="navlink" href="projects.html">المشاريع</a>
     <a class="navlink active" href="tasks.html">المهام</a>
+    <a class="navlink" href="users.html">المستخدمون</a>
     <span id="who"></span>
     <button id="logoutBtn" type="button" class="ghost small">خروج</button>
   </nav>
@@ -43,6 +44,7 @@
           <tr>
             <th>العنوان</th>
             <th>المشروع</th>
+            <th>المكلّف</th>
             <th>الحالة</th>
             <th>الأولوية</th>
             <th>التسليم</th>
@@ -70,6 +72,10 @@
         <div class="full">
           <label for="tDesc">الوصف</label>
           <textarea id="tDesc" rows="2"></textarea>
+        </div>
+        <div class="full">
+          <label for="tAssigned">المكلّف بالمهمة</label>
+          <select id="tAssigned"></select>
         </div>
         <div>
           <label for="tStatus">الحالة</label>

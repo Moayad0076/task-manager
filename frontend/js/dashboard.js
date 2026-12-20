@@ -24,11 +24,17 @@ const PRIORITY_COLORS = { 1: "#8fa08a", 2: "#d6a14f", 3: "#c0684f" };
 
 let projects = [];
 let tasks = [];
+let users = [];
 
 async function load() {
   try {
     projects = (await api("/Projects")) || [];
     tasks = (await api("/Tasks")) || [];
+    try {
+      users = (await api("/Users")) || [];
+    } catch {
+      users = [];
+    }
     render();
   } catch (err) {
     showMessage(err.message);
@@ -116,6 +122,20 @@ function render() {
         })
         .join("")
     : `<div class="empty">ما في مشاريع بعد</div>`;
+
+  // --- توزيع المهام على المستخدمين ---
+  const perUser = users
+    .map((u) => ({ name: u.fullName, n: tasks.filter((t) => String(get(t, ["assignedToId"])) === String(u.userId)).length }))
+    .sort((a, b) => b.n - a.n);
+  const unassigned = tasks.filter((t) => !get(t, ["assignedToId"])).length;
+  if (unassigned) perUser.push({ name: "غير مكلّفة", n: unassigned });
+  const maxN = Math.max(1, ...perUser.map((x) => x.n));
+  document.getElementById("userBars").innerHTML = perUser.length
+    ? perUser
+        .map((x) => `<div class="hbar"><div class="top"><span>${esc(x.name)}</span><span>${x.n}</span></div>
+          <div class="track"><div class="fill" data-w="${Math.round((x.n / maxN) * 100)}" style="background:linear-gradient(90deg,#d9a99a,#b07a68)"></div></div></div>`)
+        .join("")
+    : `<div class="empty">ما في بيانات</div>`;
 
   // --- أقرب المهام تسليماً ---
   const upcoming = tasks
