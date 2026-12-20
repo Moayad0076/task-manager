@@ -22,7 +22,6 @@ namespace TaskManager.API.Controllers
             _config = config;
         }
 
-        // POST: api/Auth/register  ← إنشاء حساب
         [HttpPost("register")]
         public async Task<IActionResult> Register(RegisterDto dto)
         {
@@ -36,7 +35,7 @@ namespace TaskManager.API.Controllers
             {
                 FullName = dto.FullName,
                 Email = dto.Email,
-                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password), // تشفير كلمة السر
+                PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
                 RoleId = dto.RoleId
             };
 
@@ -46,7 +45,6 @@ namespace TaskManager.API.Controllers
             return Ok(new { user.UserId, user.FullName, user.Email });
         }
 
-        // POST: api/Auth/login  ← تسجيل الدخول وإرجاع التوكن
         [HttpPost("login")]
         public async Task<IActionResult> Login(LoginDto dto)
         {
@@ -66,14 +64,12 @@ namespace TaskManager.API.Controllers
             });
         }
 
-        // بيقارن كلمة السر مع النسخة المشفرة
         private static bool VerifyPassword(string password, string hash)
         {
             try { return BCrypt.Net.BCrypt.Verify(password, hash); }
-            catch { return false; } // إذا الـ hash مش صالح (مثل TEMP_HASH)
+            catch { return false; } 
         }
 
-        // بيعمل التوكن (التذكرة) وفيه معلومات المستخدم
         private string CreateToken(User user)
         {
             var claims = new[]
