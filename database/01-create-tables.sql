@@ -82,8 +82,7 @@ CREATE TABLE Tasks
 );
 GO
 
--- Seed data
-DECLARE @Hash NVARCHAR(255) = '$2a$11$N0qhUpzyvY9vvzmf9/fR0.1BaYMFl.3.VkPrku1/fx9W1UT.SCynC';   -- كلمة السر لكل المستخدمين: 123456
+DECLARE @Hash NVARCHAR(255) = '$2a$11$N0qhUpzyvY9vvzmf9/fR0.1BaYMFl.3.VkPrku1/fx9W1UT.SCynC';   -- password for all users: 123456
 
 INSERT INTO Roles (RoleName) VALUES ('Admin'), ('Project Manager'), ('Member');
 INSERT INTO TaskStatus (StatusName) VALUES ('To Do'), ('In Progress'), ('Done');
@@ -96,23 +95,22 @@ INSERT INTO Users (FullName, Email, PasswordHash, RoleId) VALUES
 ('Sara Ali',       'sara@example.com',      @Hash, 3);
 
 INSERT INTO Projects (Name, Description, StartDate, EndDate, Status, ManagerId) VALUES
-('Task Manager System', N'نظام لإدارة المشاريع والمهام للفرق', '2026-12-01', '2027-01-15', 'Active', 2),
-('Company Website',     N'موقع تعريفي للشركة',               '2026-12-10', '2027-01-30', 'Pending', 1);
+('Task Manager System', 'Project and task management system for teams', '2026-12-01', '2027-01-15', 'Active', 2),
+('Company Website',     'Company profile website',                      '2026-12-10', '2027-01-30', 'Pending', 1);
 
 INSERT INTO ProjectMembers (ProjectId, UserId) VALUES
 (1, 1), (1, 2), (1, 3), (2, 3), (2, 4);
 
 INSERT INTO Tasks (ProjectId, AssignedToId, Title, Description, StatusId, PriorityId, DueDate) VALUES
-(1, 1, 'Design database',        N'تصميم الجداول والعلاقات',      3, 3, '2026-12-10'),
-(1, 1, 'Build Web API',          N'CRUD للمشاريع والمهام',        3, 3, '2026-12-14'),
-(1, 1, 'Add JWT authentication', N'تسجيل دخول وصلاحيات',        3, 2, '2026-12-14'),
-(1, 2, 'Build login page',       N'صفحة تسجيل الدخول بالفرونت',  2, 3, '2026-12-22'),
-(1, 2, 'Build dashboard',        N'لوحة المشاريع والمهام',        1, 2, '2026-12-28'),
-(1, 3, 'Write tests',            N'اختبارات للـ API',             1, 2, '2027-01-05'),
-(2, 4, 'Homepage design',        N'تصميم الصفحة الرئيسية',        2, 2, '2027-01-10'),
-(2, 3, 'Contact form',           N'نموذج تواصل',                  1, 1, '2027-01-20');
+(1, 1, 'Design database',        'Tables and relationships',  3, 3, '2026-12-10'),
+(1, 1, 'Build Web API',          'CRUD for projects and tasks', 3, 3, '2026-12-14'),
+(1, 1, 'Add JWT authentication', 'Login and roles',           3, 2, '2026-12-14'),
+(1, 2, 'Build login page',       'Frontend login page',       2, 3, '2026-12-22'),
+(1, 2, 'Build dashboard',        'Projects and tasks dashboard', 1, 2, '2026-12-28'),
+(1, 3, 'Write tests',            'API tests',                 1, 2, '2027-01-05'),
+(2, 4, 'Homepage design',        'Main page design',          2, 2, '2027-01-10'),
+(2, 3, 'Contact form',           'Contact us form',           1, 1, '2027-01-20');
 GO
 
--- فحص
 SELECT u.FullName, u.Email, r.RoleName FROM Users u JOIN Roles r ON u.RoleId = r.RoleId;
-SELECT * FROM Projects;
+SELECT COUNT(*) AS TasksCount FROM Tasks;
